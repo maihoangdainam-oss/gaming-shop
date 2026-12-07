@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Shop - Chuột Gaming</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10121a;
+      color: white;
+    }
+    header {
+      background: #191d2b;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 { color: #00e5ff; }
+    nav { text-align: center; padding: 15px; }
+    nav a {
+      color: white;
+      margin: 12px;
+      text-decoration: none;
+    }
+    .banner {
+      padding: 45px 20px;
+      text-align: center;
+      background: linear-gradient(120deg, #14213d, #253b80);
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 25px;
+    }
+    .product {
+      background: #202638;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .product .mouse { font-size: 65px; }
+    .price { color: #00e5ff; font-weight: bold; }
+    button {
+      background: #00c8e0;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #cart { padding: 25px; background: #191d2b; }
+    footer { text-align: center; padding: 25px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>GAMING SHOP</h1>
+  <p>Thế giới chuột gaming và phụ kiện máy tính</p>
+</header>
+
+<nav>
+  <a href="#home">Trang chủ</a>
+  <a href="#products">Sản phẩm</a>
+  <a href="#cart">Giỏ hàng</a>
+  <a href="#contact">Liên hệ</a>
+</nav>
+
+<section class="banner" id="home">
+  <h2>NÂNG CẤP GÓC GAMING CỦA BẠN</h2>
+  <p>Khám phá những mẫu chuột gaming cực chất</p>
+</section>
+
+<h2 style="text-align:center">SẢN PHẨM NỔI BẬT</h2>
+
+<section class="products" id="products">
+  <div class="product">
+    <div class="mouse">🖱️</div>
+    <h3>ATK R1 Pro Max</h3>
+    <p>Chuột gaming không dây</p>
+    <p class="price">899.000đ</p>
+    <button onclick="addCart('ATK R1 Pro Max',899000)">Thêm vào giỏ</button>
+  </div>
+
+  <div class="product">
+    <div class="mouse">🖱️</div>
+    <h3>Logitech G304</h3>
+    <p>Chuột gaming không dây</p>
+    <p class="price">650.000đ</p>
+    <button onclick="addCart('Logitech G304',650000)">Thêm vào giỏ</button>
+  </div>
+
+  <div class="product">
+    <div class="mouse">🖱️</div>
+    <h3>Razer DeathAdder</h3>
+    <p>Chuột gaming có dây</p>
+    <p class="price">499.000đ</p>
+    <button onclick="addCart('Razer DeathAdder',499000)">Thêm vào giỏ</button>
+  </div>
+</section>
+
+<section id="cart">
+  <h2>🛒 Giỏ hàng</h2>
+  <div id="cartItems">Chưa có sản phẩm</div>
+  <h3 id="total">Tổng tiền: 0đ</h3>
+  <button onclick="checkout()">Đặt hàng thử</button>
+</section>
+
+<section id="contact" style="padding:25px">
+  <h2>Liên hệ</h2>
+  <p>Facebook: Gaming Shop</p>
+  <p>Zalo: 0900000000 (số minh họa)</p>
+</section>
+
+<footer>
+  © 2026 Gaming Shop
+</footer>
+
+<script>
+  let cart = [];
+
+  function addCart(name, price) {
+    cart.push({name, price});
+    showCart();
+  }
+
+  function showCart() {
+    let html = "";
+    let total = 0;
+
+    cart.forEach(item => {
+      html += `<p>${item.name} - ${item.price.toLocaleString('vi-VN')}đ</p>`;
+      total += item.price;
+    });
+
+    document.getElementById("cartItems").innerHTML =
+      html || "Chưa có sản phẩm";
+
+    document.getElementById("total").innerText =
+      "Tổng tiền: " + total.toLocaleString('vi-VN') + "đ";
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Bạn chưa chọn sản phẩm!");
+    } else {
+      alert("Đây là đơn hàng thử nghiệm. Chưa thanh toán thật.");
+    }
+  }
+</script>
+
+</body>
+</html>
